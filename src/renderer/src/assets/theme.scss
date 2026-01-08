@@ -1,0 +1,240 @@
+@use "sass:color";
+
+:root {
+  --bg-color: #9bbc0f;
+  --text-color: #0f380f;
+  --card-bg: #8bac0f;
+  --border-color: #306230;
+  --pixel-size: 4px;
+}
+
+[data-theme='dark'] {
+  --bg-color: #1a1a1a;
+  --text-color: #f0f0f0;
+  --card-bg: #2d2d2d;
+  --border-color: #ff5050;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Courier New', monospace;
+  margin: 0;
+  image-rendering: pixelated;
+  overflow-y: scroll;
+}
+
+/* Header & Controls */
+.header-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 10px;
+  padding: 15px;
+}
+
+.controls-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-grow: 1;
+}
+
+.pixel-input {
+  flex-grow: 1;
+  background: var(--bg-color);
+  border: var(--pixel-size) solid var(--border-color);
+  padding: 10px;
+  color: var(--text-color);
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  outline: none;
+  min-width: 150px;
+}
+
+/* Retro Slider */
+.zoom-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.pixel-slider {
+  appearance: none;
+  width: 100px;
+  height: 8px;
+  background: var(--bg-color);
+  border: 2px solid var(--border-color);
+  outline: none;
+}
+
+.pixel-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  background: var(--text-color);
+  cursor: pointer;
+  border: 2px solid var(--bg-color);
+}
+
+.theme-toggle {
+  cursor: pointer;
+  width: 45px; 
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  padding: 0;
+}
+
+/* Grid Layout */
+.pokemon-grid {
+  display: grid;
+  gap: 15px;
+  padding: 10px 20px;
+  justify-content: center;
+}
+
+.pixel-card {
+  background: var(--card-bg);
+  border: var(--pixel-size) solid var(--border-color);
+  padding: 10px;
+  box-shadow: var(--pixel-size) var(--pixel-size) 0 0 rgba(0,0,0,0.1);
+  transition: transform 0.1s;
+  position: relative;
+}
+
+.pokemon-item {
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  &:hover { 
+    transform: translateY(-4px); 
+    box-shadow: var(--pixel-size) calc(var(--pixel-size)*2) 0 0 rgba(0,0,0,0.2);
+  }
+  
+  img { 
+    width: 80%; 
+    max-width: 150px; 
+    height: auto; 
+    object-fit: contain;
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.loader { text-align: center; padding: 100px; font-weight: bold; }
+
+/* Favorites UI */
+.fav-marker {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  font-size: 16px;
+  z-index: 10;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
+}
+
+.fav-filter-btn {
+  background: var(--card-bg);
+  cursor: pointer;
+  min-width: 80px;
+  font-weight: bold;
+  
+  &.active {
+    background: #ff5050;
+    color: white;
+    border-color: #900;
+  }
+}
+
+/* Dynamic Colors Generation */
+$types: (
+  normal:   #A8A77A,
+  fire:     #EE8130,
+  water:    #6390F0,
+  electric: #F7D02C,
+  grass:    #7AC74C,
+  ice:      #96D9D6,
+  fighting: #C22E28,
+  poison:   #A33EA1,
+  ground:   #E2BF65,
+  flying:   #A98FF3,
+  psychic:  #F95587,
+  bug:      #A6B91A,
+  rock:     #B6A136,
+  ghost:    #735797,
+  dragon:   #6F35FC,
+  steel:    #B7B7CE,
+  fairy:    #D685AD,
+  dark:     #705746
+);
+
+.type-badge {
+  display: inline-block;
+  padding: 4px 6px;
+  margin: 2px 4px 2px 0;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  font-weight: bold;
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+  border: 2px solid rgba(0,0,0,0.2);
+}
+
+.pixel-select {
+  background: var(--bg-color);
+  border: var(--pixel-size) solid var(--border-color);
+  color: var(--text-color);
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  padding: 10px;
+  outline: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  min-width: 120px;
+  appearance: none; 
+}
+
+/* Loop to generate all type-specific classes */
+@each $name, $color in $types {
+  .type-badge.#{$name} {
+    background-color: $color;
+    border-color: color.adjust($color, $lightness: -15%);
+  }
+
+  .pixel-select.#{$name} {
+    background-color: $color;
+    color: white;
+    border-color: color.adjust($color, $lightness: -20%);
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+  }
+
+  option.#{$name} {
+    background-color: $color;
+    color: white;
+  }
+  
+  .move-tag.#{$name} {
+    background-color: $color;
+    color: white;
+    border: 1px solid color.adjust($color, $lightness: -20%);
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+  }
+}
