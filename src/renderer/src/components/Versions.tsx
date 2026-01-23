@@ -1,5 +1,9 @@
 import { useState } from 'react'
 
+/**
+ * Component that displays Electron, Chromium, and Node.js version information
+ * Uses the electron API exposed via contextBridge in the preload script
+ */
 function Versions(): React.JSX.Element {
   const [versions] = useState(window.electron.process.versions)
 

@@ -1,20 +1,34 @@
 import axios from 'axios';
 
+/**
+ * Pokemon API service module
+ * Handles all communication with the PokeAPI (https://pokeapi.co/)
+ * Implements caching and batch requests for optimal performance
+ */
+
 const API_URL = 'https://pokeapi.co/api/v2';
 
-// --- Cache strategies ---
+// Cache for move types to avoid repeated API calls
 const moveCache = new Map<string, string>();
 
-// Fetch all pokemon names/urls at once for search optimization
+/**
+ * Fetch all Pokemon names and URLs for search/filtering
+ * Limited to 2000 results for performance
+ */
 export const getAllPokemonNames = async () => {
   try {
     const response = await axios.get(`${API_URL}/pokemon?limit=2000`);
     return response.data.results;
   } catch (error) {
+    console.error('Failed to fetch Pokemon names:', error);
     return [];
   }
 };
 
+/**
+ * Fetch detailed data for multiple Pokemon in parallel
+ * @param pokemonSummaryList Array of Pokemon summary objects with URLs
+ */
 export const getPokemonDetails = async (pokemonSummaryList: any[]) => {
   try {
     const promises = pokemonSummaryList.map(p => axios.get(p.url));

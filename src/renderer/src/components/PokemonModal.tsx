@@ -1,15 +1,18 @@
 import { useState, useEffect } from 'react';
-import { 
-  getPokemonDescription, 
-  getEvolutionChain, 
+import {
+  getPokemonDescription,
+  getEvolutionChain,
   getSinglePokemon,
   getAbilityDescription,
   getMoveType
 } from '../services/pokemonService';
-import { calculateWeaknesses as calcWeak } from '../utils/typeChart'; 
+import { calculateWeaknesses as calcWeak } from '../utils/typeChart';
 import './PokemonModal.scss';
 
-// Sub-component to handle async move type fetching
+/**
+ * Sub-component for displaying Pokemon moves with their types
+ * Fetches move type asynchronously to avoid blocking the UI
+ */
 const MoveTag = ({ move }: { move: any }) => {
   const [type, setType] = useState('');
   useEffect(() => {
@@ -18,12 +21,16 @@ const MoveTag = ({ move }: { move: any }) => {
   return <span className={`move-tag ${type}`}>{move.name.replace('-', ' ')}</span>;
 };
 
-export const PokemonModal = ({ 
-  pokemon, 
-  onClose, 
-  onSelectPokemon, 
-  isFavorite, 
-  onToggleFavorite 
+/**
+ * Modal component displaying detailed Pokemon information
+ * Shows stats, evolutions, abilities, moves, and type weaknesses
+ */
+export const PokemonModal = ({
+  pokemon,
+  onClose,
+  onSelectPokemon,
+  isFavorite,
+  onToggleFavorite
 }: any) => {
   const [description, setDescription] = useState('Loading...');
   const [evolutions, setEvolutions] = useState<any[]>([]);
@@ -34,7 +41,7 @@ export const PokemonModal = ({
   if (!pokemon) return null;
 
   useEffect(() => {
-    // Reset states when pokemon changes
+    // Reset component state when Pokemon changes
     setDescription('Loading...');
     setEvolutions([]);
     setIsShiny(false);
